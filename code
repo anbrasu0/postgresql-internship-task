@@ -1,0 +1,40 @@
+-- 1. Create employees table
+CREATE TABLE employees (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    department VARCHAR(50)
+);
+
+-- 2. Insert employee records
+INSERT INTO employees (name, age, department)
+VALUES
+('Arun', 20, 'CSE'),
+('Kumar', 21, 'IT'),
+('Ravi', 19, 'ECE');
+
+-- 3. Display all records
+SELECT * FROM employees;
+
+-- 4. Update employee age
+UPDATE employees
+SET age = 22
+WHERE name = 'Arun';
+
+-- 5. Display updated records
+SELECT * FROM employees;
+
+-- 6. Delete employee record
+DELETE FROM employees
+WHERE name = 'Ravi';
+
+-- 7. Display remaining records
+SELECT * FROM employees;
+
+-- 8. Display table column information
+SELECT column_name, data_type
+FROM information_schema.columns
+WHERE table_name = 'employees';
+
+-- 9. List database names
+SELECT datname FROM pg_database;
